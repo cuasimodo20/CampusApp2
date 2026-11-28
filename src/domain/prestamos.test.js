@@ -11,7 +11,6 @@ expect(lista.every((p) => p.usuario === 'ana')).toBe(true)
 it('no incluye los préstamos ya devueltos', () => {
 const prestamos = [
 { id: 'P1', libroId: 'L1', usuario: 'ana', vence: '2026-11-23',
-
 devuelto: true },
 { id: 'P2', libroId: 'L2', usuario: 'ana', vence: '2026-11-23',
 devuelto: false },
