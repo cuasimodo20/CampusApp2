@@ -1,4 +1,4 @@
- import { render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import App from './App.jsx'
 
 describe('HU-01 · Mis préstamos', () => {
@@ -13,4 +13,4 @@ describe('HU-01 · Mis préstamos', () => {
     render(<App hoy="2026-11-18" />)
     expect(screen.queryByText('Scrum')).toBeNull()
   })
-})
+ })
