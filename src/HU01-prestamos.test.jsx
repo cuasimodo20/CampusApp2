@@ -9,8 +9,9 @@ describe('HU-01 · Mis préstamos', () => {
     expect(screen.getByText('Redes de Computadoras')).toBeTruthy()
     expect(screen.getByText('Clean Code')).toBeTruthy()
   })
+
   it('no muestra los préstamos de otras personas', () => {
     render(<App hoy="2026-11-18" />)
     expect(screen.queryByText('Scrum')).toBeNull()
   })
- })
+})
