@@ -14,4 +14,5 @@ describe('HU-01 · Mis préstamos', () => {
     render(<App hoy="2026-11-18" />)
     expect(screen.queryByText('Scrum')).toBeNull()
   })
+  
 })
