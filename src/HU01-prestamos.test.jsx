@@ -15,4 +15,4 @@ describe('HU-01 · Mis préstamos', () => {
     expect(screen.queryByText('Scrum')).toBeNull()
   })
 
-})
+ })
