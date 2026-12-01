@@ -27,9 +27,9 @@ false },
 false },
 { id: 'P3', materiaId: 'L3', usuario: 'ana', vence: en(-2), devuelto:
 false },
-{ id: 'P4', materiaId: 'L5', usuario: 'ana', vence: en(3), devuelto:
+{ id: 'P4', materiaId: 'L5', usuario: 'bruno', vence: en(3), devuelto:
 false },
-{ id: 'P5', materiaId: 'L4', usuario: 'ana', vence: en(4), devuelto:
+{ id: 'P5', materiaId: 'L4', usuario: 'bruno', vence: en(4), devuelto:
 false },
 { id: 'P6', materiaId: 'L4', usuario: 'carla', vence: en(9), devuelto:
 false },
