@@ -4,13 +4,13 @@ import { sumarDias } from '../domain/fechas.js'
 export function crearSeed(hoy) {
 const en = (dias) => sumarDias(hoy, dias)
 return {
-libros: [
-{ id: 'L1', titulo: 'Ingeniería de Software', autor: 'Ian Sommerville',
+tareas: [
+{ id: 'L1', titulo: 'Investigación respecto a maquinas virtuales', autor: 'Miriam Guadalupe Cruz',
 tema: 'software', ejemplares: 2 },
-{ id: 'L2', titulo: 'Redes de Computadoras', autor: 'Andrew Tanenbaum',
+{ id: 'L2', titulo: 'Metodología de la investigación', autor: 'Erika arguenta flores',
 tema: 'redes', ejemplares: 1 },
-{ id: 'L3', titulo: 'Clean Code', autor: 'Robert C. Martin', tema:
-'software', ejemplares: 1 },
+{ id: 'L3', titulo: 'Metodología de la investigación', autor: 'David Troncoso Romero',
+tema: 'software', ejemplares: 1 },
 { id: 'L4', titulo: 'Bases de Datos', autor: 'Abraham Silberschatz',
 tema: 'datos', ejemplares: 3 },
 { id: 'L5', titulo: 'Scrum', autor: 'Jeff Sutherland', tema:
@@ -21,19 +21,19 @@ tema: 'programación', ejemplares: 3 },
 tema: 'sistemas', ejemplares: 1 },
 ],
 prestamos: [
-{ id: 'P1', libroId: 'L1', usuario: 'ana', vence: en(5), devuelto:
+{ id: 'P1', materiaId: 'L1', usuario: 'ana', vence: en(5), devuelto:
 false },
-{ id: 'P2', libroId: 'L2', usuario: 'ana', vence: en(1), devuelto:
+{ id: 'P2', materiaId: 'L2', usuario: 'ana', vence: en(1), devuelto:
 false },
-{ id: 'P3', libroId: 'L3', usuario: 'ana', vence: en(-2), devuelto:
+{ id: 'P3', materiaId: 'L3', usuario: 'ana', vence: en(-2), devuelto:
 false },
-{ id: 'P4', libroId: 'L5', usuario: 'bruno', vence: en(3), devuelto:
+{ id: 'P4', materiaId: 'L5', usuario: 'ana', vence: en(3), devuelto:
 false },
-{ id: 'P5', libroId: 'L4', usuario: 'bruno', vence: en(4), devuelto:
+{ id: 'P5', materiaId: 'L4', usuario: 'ana', vence: en(4), devuelto:
 false },
-{ id: 'P6', libroId: 'L4', usuario: 'carla', vence: en(9), devuelto:
+{ id: 'P6', materiaId: 'L4', usuario: 'carla', vence: en(9), devuelto:
 false },
-{ id: 'P7', libroId: 'L7', usuario: 'carla', vence: en(6), devuelto:
+{ id: 'P7', materiaId: 'L7', usuario: 'carla', vence: en(6), devuelto:
     false },
   ],
   }
