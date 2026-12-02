@@ -5,7 +5,7 @@ const PLAZO_DIAS = 7 // días que dura un préstamo
 export function Materialpendiente(prestamos, usuario) {
 return prestamos.filter((p) => p.usuario === usuario && !p.devuelto)
 }
-export function reservarLibro(prestamos, { materiaId, usuario, hoy }) {
+export function reservarLibro(prestamos, { materiaId, usuario }) {
 const nuevo = {
 id: `P${Date.now()}`,
 materiaId,
