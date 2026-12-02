@@ -9,7 +9,7 @@ tareas: [
 tema: 'software', ejemplares: 2 },
 { id: 'L2', titulo: 'Metodología de la investigación', autor: 'Erika arguenta flores',
 tema: 'redes', ejemplares: 1 },
-{ id: 'L3', titulo: 'Metodología de la investigación', autor: 'David Troncoso Romero',
+{ id: 'L3', titulo: 'clean Code', autor: 'David Troncoso Romero',
 tema: 'software', ejemplares: 1 },
 { id: 'L4', titulo: 'Bases de Datos', autor: 'Abraham Silberschatz',
 tema: 'datos', ejemplares: 3 },
