@@ -1,19 +1,27 @@
+
 import { useState } from 'react'
 import { crearSeed } from './data/seed.js'
+import { cargar, guardar, borrar } from './data/storage.js'
 import { hoyISO } from './domain/fechas.js'
 import { reservarLibro } from './domain/prestamos.js'
+import Boton from './components/Boton.jsx'
 import FormReserva from './components/FormReserva.jsx'
 import Prestamos from './components/Prestamos.jsx'
 const USUARIO = 'ana' // la persona con sesión iniciada (el MVP no tiene login)
-// Pensada primero para el celular: una sola columna de ~360 px
-// que en pantallas grandes queda centrada.
 export default function App({ hoy = hoyISO() }) {
 const semilla = crearSeed(hoy)
-const [prestamos, setPrestamos] = useState(semilla.prestamos)
+const [prestamos, setPrestamos] = useState(() => cargar('prestamos', semilla.prestamos))
 const datos = { ...semilla, prestamos }
+function actualizar(lista) {
+setPrestamos(lista)
+guardar('prestamos', lista)
+}
 function reservar(materiaId) {
-setPrestamos(reservarLibro(prestamos, { materiaId, usuario: USUARIO, hoy
-}))
+actualizar(reservarLibro(prestamos, { materiaId, usuario: USUARIO, hoy }))
+}
+function restablecer() {
+borrar('prestamos')
+setPrestamos(semilla.prestamos)
 }
 return (
 <div className="mx-auto flex min-h-screen max-w-md flex-col bg-fondo
@@ -24,8 +32,11 @@ text-texto">
 <main className="flex-1 p-4">
 <FormReserva tareas={datos.tareas} onReservar={reservar} />
 <Prestamos datos={datos} usuario={USUARIO} />
+<div className="mt-6">
+<Boton variante="suave" onClick={restablecer}>
+Restablecer datos de ejemplo
+</Boton>
+</div>
 </main>
 </div>
-)
-}
-
+)}
