@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { crearSeed } from './data/seed.js'
 import { cargar, guardar, borrar } from './data/storage.js'
 import { hoyISO } from './domain/fechas.js'
-import { reservarLibro } from './domain/prestamos.js'
+import { reservarLibro, cancelarPrestamo } from './domain/prestamos.js'
 import Boton from './components/Boton.jsx'
 import FormReserva from './components/FormReserva.jsx'
 import Prestamos from './components/Prestamos.jsx'
@@ -19,6 +19,9 @@ guardar('prestamos', lista)
 function reservar(materiaId) {
 actualizar(reservarLibro(prestamos, { materiaId, usuario: USUARIO, hoy }))
 }
+function cancelar(id) {
+actualizar(cancelarPrestamo(prestamos, id))
+}
 function restablecer() {
 borrar('prestamos')
 setPrestamos(semilla.prestamos)
@@ -31,7 +34,7 @@ text-texto">
 </header>
 <main className="flex-1 p-4">
 <FormReserva tareas={datos.tareas} onReservar={reservar} />
-<Prestamos datos={datos} usuario={USUARIO} />
+<Prestamos datos={datos} usuario={USUARIO} onCancelar={cancelar} />
 <div className="mt-6">
 <Boton variante="suave" onClick={restablecer}>
 Restablecer datos de ejemplo

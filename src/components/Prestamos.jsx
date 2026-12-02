@@ -1,29 +1,34 @@
 import { Materialpendiente } from '../domain/prestamos.js'
 import { formatoFecha } from '../domain/fechas.js'
-export default function Prestamos({ datos, usuario }) {
-const lista = Materialpendiente(datos.prestamos, usuario)
-const libroDe = (p) => datos.tareas.find((l) => l.id === p.materiaId)
+import Boton from './Boton.jsx' // NUEVO
+export default function Prestamos({ datos, usuario, onCancelar }) { // NUEVO:
+onCancelar
+const activos = Materialpendiente(datos.prestamos, usuario)
 return (
-<section aria-labelledby="titulo-prestamos">
-<h2 id="titulo-prestamos" className="mb-3 text-xl font-semibold">
-Tareas
-</h2>
-{lista.length === 0 ? (
-<p className="rounded-lg bg-tarjeta p-4 shadow">No tienes tareas pendientes.</p>
-) : (
+<section>
+<h2 className="mb-3 text-xl font-semibold">Mis tareas</h2>
 <ul className="space-y-3">
-{lista.map((p) => {
-const libro = libroDe(p)
+{activos.map((p) => {
+const libro = datos.tareas.find((l) => l.id === p.materiaId)
 return (
 <li key={p.id} className="rounded-lg bg-tarjeta p-4 shadow">
 <p className="font-semibold">{libro.titulo}</p>
-<p className="text-sm">{libro.autor}</p>
-<p className="mt-2">Vencimiento: {formatoFecha(p.vence)}</p>
+<p className="text-sm">Vencimiento: {formatoFecha(p.vence)}</p>
+{onCancelar && ( // NUEVO
+<div className="mt-3">
+<Boton
+variante="peligro"
+onClick={() => onCancelar(p.id)}
+aria-label={'Cancelar reserva de ' + libro.titulo}
+>
+Cancelar reserva
+</Boton>
+</div>
+)}
 </li>
 )
 })}
 </ul>
-)}
 </section>
 )
 }

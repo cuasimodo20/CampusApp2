@@ -14,3 +14,6 @@ devuelto: false,
 }
 return [...prestamos, nuevo]
 }
+export function cancelarPrestamo(prestamos, id) {
+return prestamos.filter((p) => p.id !== id)
+}
